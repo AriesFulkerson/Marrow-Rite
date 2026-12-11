@@ -20,9 +20,11 @@ Build a team of three fighters, tag between them, and play your cards like combo
 | Bram Coil | The Hook | Tag control & executions | 28 | **Reel:** 3 damage whenever he tags in; a Noosed target takes extra damage from every hit |
 | Harrow | The Bloomed | Bonebloom berserker | 28 | **Bonebloom:** grows Bloom every turn and hits harder for it, but the Bloom eats at his HP |
 | Ninefold | The Unclaimed | Telekinetic control | 36 | **The Unclaimed:** floats over Traps; every Special adds a Soul to its strikes; Gripped enemies can't tag out or Guard |
+| Kessan | The Wayfarer | Disciplined striker | 30 | **The Way:** every strike that climbs higher in his chain deals +2; a full Light, Medium, Heavy climb also earns Meter |
+| Varrek | The Unbroken | Wrath and Ascension | 28 | **Wrath:** hits harder the more HP he's missing; at half HP he **Ascends** (transforms) for 3 turns, healing and hitting +2 harder |
 | Vorhul | The Unburied (boss) | Tithe & drain | 40 | **Tithe:** heals 6 whenever an enemy fighter is knocked out |
 
-147 cards in total: 13 for each of the eight fighters, 10 for Vorhul and 33 neutral. Each fighter, Vorhul included, also has an Echo card that their cards turn into when they fall.
+167 cards in total: 13 for each of the first eight fighters, 10 each for Kessan, Varrek and Vorhul, and 33 neutral. Each fighter, Vorhul included, also has an Echo card that their cards turn into when they fall.
 
 The **Ossuary Season** expansion added 33 of those cards: three for every fighter, Vorhul included, and six neutral.
 
@@ -40,6 +42,7 @@ The **Ossuary Season** expansion added 33 of those cards: three for every fighte
 - **The Gate Holds** (Brannoch, Old Teeth, Bram Coil): a wall of Guard that punishes attackers.
 - **Thousand Cuts** (Bram Coil, Lady Wen, Ashkar): many small hits, each carrying chain, Noose and Bloodlust bonuses.
 - **Bonebloom** (Sable Moru, Harrow, Ninefold): Sable opens the Bleed, Harrow feeds on it, Ninefold pins the wounded in place.
+- **Rising Storm** (Kessan, Varrek, Brannoch): Kessan climbs clean chains, Varrek gets stronger as he's beaten down and Ascends, and Brannoch holds the line.
 
 Balance was tuned with 100k balance-based simulations: AI-vs-AI matches with random teams and every starter deck.
 
@@ -67,6 +70,6 @@ Both downloads are also on the repo's **Releases** page.
 
 ## Status
 
-Playable concept build. All nine fighter portraits are finished. 63 of the 147 cards and 4 of the 9 Echoes have finished paintings; the rest use stand-in art, such as a crop of the fighter's portrait.
+Playable concept build. Nine of the eleven fighter portraits are finished (Kessan and Varrek are new and use their sigils for now). 63 of the 167 cards and 4 of the 11 Echoes have finished paintings; the rest use stand-in art, such as a crop of the fighter's portrait.
 
 All characters, story and art are original to this project.

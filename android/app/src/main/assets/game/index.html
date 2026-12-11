@@ -3488,6 +3488,174 @@ const BAL14={
 for(const id in BAL14){const c=CARD[id];if(c)Object.assign(c,BAL14[id])}
 })();
 
+/* ================= v16: Kessan (The Way) and Varrek (Wrath, Ascension) ================= */
+(function(){
+SIGILS.wave='M8 64C14 36 38 20 60 24C80 28 92 46 88 62C84 76 66 80 58 70C52 62 58 52 66 54C62 44 48 42 38 50C26 60 26 80 40 90C24 88 10 80 8 64Z';
+SIGILS.burst='M50 2L59 34L90 18L70 46L98 58L64 62L70 96L50 70L30 96L36 62L2 58L30 46L10 18L41 34Z';
+const WRATH_STEP=10,ASC_TURNS=3,ASC_DMG=2,ASC_HEAL=3,WAY_DMG=2;
+Object.assign(FIGHTERS,{
+  kessan:{id:'kessan',name:'Kessan',title:'The Wayfarer',hp:30,color:'#7f8fd6',sigil:'wave',arch:'Disciplined striker',
+    passive:'The Way',ptext:'Every strike that climbs higher than the last one in his chain (Light to Medium, Medium to Heavy or a Finisher) deals +2 damage. Climbing all three in one chain also gains 1 Meter. Specials fit anywhere without breaking the climb.',
+    bio:'Kessan has walked to every fighting pit on the map looking for the one fight he can\'t win. Nobody has given it to him yet. He heard the Rite might, so he left his staff at the gate and walked in. He has no interest in the throne.',
+    look:'A weathered man in his late 30s of mixed Central Asian descent, lean and hard-muscled, with a short black beard, a calm, watchful face and old scars across his knuckles. A long strip of frayed indigo cloth is tied around his brow, its tails hanging behind him. He wears an undyed, travel-stained hemp fighting jacket with the sleeves torn off, tied with a knotted rope belt, loose wrapped trousers, and goes barefoot. Cord is bound around both wrists. When he breathes in to strike, a soft indigo-white light gathers between his cupped palms.',
+    palette:'undyed hemp, road dust, deep indigo, breath-light white',
+    refs:[{t:'The Great Wave off Kanagawa',a:'Katsushika Hokusai',u:W('The_Great_Wave_off_Kanagawa'),why:'A single wave of force with a clean, readable shape'},{t:'Wanderer above the Sea of Fog',a:'Caspar David Friedrich',u:W('Wanderer_above_the_Sea_of_Fog'),why:'The lone traveller, seen from behind, facing what\'s ahead'},{t:'Ink wash painting',a:'East Asian tradition',u:W('Ink_wash_painting'),why:'Economy of line and motion for his strikes'}]},
+  varrek:{id:'varrek',name:'Varrek',title:'The Unbroken',hp:28,color:'#e8c24a',sigil:'burst',arch:'Wrath and Ascension',
+    passive:'Wrath',ptext:'His strikes deal +1 for every 10 HP he\'s missing, on top of the +3 bonus cap. The first time he falls to half HP or less he Ascends for 3 turns: he heals 3 and his strikes deal +2 more. When it fades he\'s Spent: 1 less Energy next turn.',
+    bio:'Varrek has died on four battlefields. Each time he got back up stronger, and each time the light came off him brighter. Vorhul sent for him to find out whether a fifth death would hold. Varrek came to find out the same thing.',
+    look:'A broad, heavily scarred man in his early 30s with a square jaw, a broken nose and a wild mane of black hair. Across his chest and arms run old, badly healed wounds that glow faintly gold from inside, like cracks in a lantern. He wears the dented remains of a soldier\'s breastplate strapped over a torn red sash, iron-shod boots and bloodied hand wraps. When he Ascends, his hair lifts and turns white-gold, his eyes burn pale, and a column of golden light tears the dust up around him.',
+    palette:'battle iron, dried blood red, ember gold, white-gold Ascension light',
+    refs:[{t:'Laocoön and His Sons',a:'Hellenistic sculpture',u:W('Laoco%C3%B6n_and_His_Sons'),why:'A body straining at its limit'},{t:'The Last Judgment',a:'Michelangelo',u:W('The_Last_Judgment_(Michelangelo)'),why:'Heavy, rising figures in a column of light'},{t:'Prometheus Bound',a:'Peter Paul Rubens',u:W('Prometheus_Bound_(Rubens)'),why:'Suffering that refuses to break'}]}
+});
+ROSTER.push('kessan','varrek');
+const PREV_TOTAL=String(CARDS.length).padStart(3,'0');
+const V16_CARDS=[
+  /* Kessan: The Way */
+  {id:'palmstrike',f:'kessan',name:'Straight Palm',type:'light',cost:1,p:{dmg:2},exP:{dmg:3},text:'2 damage.',ex:'3 damage.',art:'Kessan driving the heel of his palm straight forward, the dust of the pit jumping off the floor in a ring around his front foot.'},
+  {id:'axeheel',f:'kessan',name:'Axe Heel',type:'medium',cost:2,p:{dmg:4,shatter:2},exP:{dmg:5,shatter:3},text:'Break 2 Guard. 4 damage.',ex:'Break 3 Guard. 5 damage.',art:'Kessan\'s bare heel coming down from above his head onto a raised shield, the wood splitting along the grain.'},
+  {id:'breathwave',f:'kessan',name:'Breath Wave',type:'special',cost:1,p:{dmg:2},exP:{dmg:3,pierce:true},text:'Throw a wave of breath for 2 damage.',ex:'3 piercing damage.',art:'Kessan thrusting both cupped palms forward as a rolling wave of indigo-white light crosses the dark pit toward a distant opponent.'},
+  {id:'risingpalm',f:'kessan',name:'Rising Palm',type:'heavy',cost:3,rarity:'rare',p:{dmg:5,guard:2},exP:{dmg:6,guard:3},text:'5 damage. Gain 2 Guard.',ex:'6 damage. Gain 3 Guard.',art:'Kessan leaping straight up with one palm raised, lifting an opponent off the sand, a trail of indigo light spiralling around his arm.'},
+  {id:'cyclone',f:'kessan',name:'Cyclone Kick',type:'medium',cost:2,rarity:'rare',p:{dmg:1,hits:3},exP:{dmg:2,hits:3},text:'Hit 3 times for 1.',ex:'Hit 3 times for 2.',art:'Kessan spinning through the air with one leg extended, the torchlight smearing into a circle around him, an opponent reeling back.'},
+  {id:'stillwater',f:'kessan',name:'Still Water',type:'block',cost:2,p:{guard:4,draw:1},exP:{guard:6,draw:1},text:'Gain 4 Guard. Draw 1.',ex:'Gain 6 Guard. Draw 1.',art:'Kessan standing perfectly still with his hands low as a blade passes a finger\'s width from his face.'},
+  {id:'focusbreath',f:'kessan',name:'Focus Breath',type:'skill',cost:0,rarity:'rare',p:{draw:1,drift:true},text:'Draw 1. Your next strike continues the chain at any step.',art:'Kessan kneeling in the sand with his eyes closed, one slow breath of white vapour leaving his mouth while the crowd roars unheard above.'},
+  {id:'wayroad',f:'kessan',name:'The Long Road',type:'skill',cost:1,rarity:'epic',p:{empower:1,draw:2},text:'Your hits deal +1 for the rest of the turn. Draw 2.',art:'Kessan\'s worn bare feet on a dusty road that runs off into the dark, a hundred fighting pits glowing faintly along it like lanterns.'},
+  {id:'heavenwave',f:'kessan',name:'Heaven\'s Wave',type:'finisher',cost:3,rarity:'epic',p:{dmg:6,pierce:true},exP:{dmg:8,pierce:true},text:'6 piercing damage. '+FIN_RULE,ex:'8 piercing damage. Costs 1 extra Meter.',art:'A towering wave of indigo-white light pouring from Kessan\'s palms and swallowing the far side of the pit, his headband snapping in the wind it makes.'},
+  {id:'lastroad',f:'kessan',name:'The End of the Road',type:'rite',cost:0,rarity:'legendary',text:RITE_RULE,rite:'Kessan bows to his opponent before the last blow. It is the only fight he has ever lost, and the only one his opponent will remember.',art:'Kessan bowing low in the empty pit at dawn, his indigo headband lying in the sand beside a fallen fighter, his staff waiting at the open gate.'},
+  /* Varrek: Wrath and Ascension */
+  {id:'clench',f:'varrek',name:'Clenched Fist',type:'light',cost:1,p:{dmg:2},exP:{dmg:3},text:'2 damage.',ex:'3 damage.',art:'Varrek\'s wrapped fist snapping forward, the gold-lit cracks across his knuckles flaring as it lands.'},
+  {id:'twinstrike',f:'varrek',name:'Twin Strike',type:'light',cost:1,p:{dmg:1,hits:2},exP:{dmg:2,hits:2},text:'Hit twice for 1.',ex:'Hit twice for 2.',art:'Varrek landing a left and a right in the same heartbeat, two bursts of gold sparks hanging in the air.'},
+  {id:'driveknee',f:'varrek',name:'Driving Knee',type:'medium',cost:2,p:{dmg:4},exP:{dmg:5,drain:1},text:'4 damage.',ex:'5 damage. Drain 1.',art:'Varrek dragging an opponent down by the collar into a rising knee, his iron-shod boot cracking the flagstone underneath.'},
+  {id:'sunbeam',f:'varrek',name:'Sunfire Beam',type:'special',cost:2,rarity:'rare',p:{dmg:3},exP:{dmg:4,pierce:true},text:'3 damage.',ex:'4 piercing damage.',art:'Varrek bracing one wrist with the other hand as a beam of golden light bursts from his open palm across the dark pit.'},
+  {id:'meteor',f:'varrek',name:'Meteor Fall',type:'heavy',cost:3,rarity:'rare',p:{dmg:5,ascBonus:2},exP:{dmg:7,ascBonus:2},text:'5 damage, +2 while Ascended.',ex:'7 damage, +2 while Ascended.',art:'Varrek dropping from high above the arena with both fists locked together, a trail of white-gold fire behind him, the opponent looking up.'},
+  {id:'gritteeth',f:'varrek',name:'Grit Your Teeth',type:'block',cost:1,p:{guard:3,lowMeter:1},exP:{guard:5,lowMeter:1},text:'Gain 3 Guard. Gain 1 Meter if Varrek is at half HP or less.',ex:'Gain 5 Guard. +1 Meter at half HP or less.',art:'Varrek taking a blow on crossed forearms, bloody teeth bared in a grin, the glow in his wounds brightening.'},
+  {id:'powerup',f:'varrek',name:'Power Up',type:'skill',cost:1,rarity:'rare',p:{selfDmg:3,meter:1,draw:1},text:'Lose 3 HP. Gain 1 Meter. Draw 1.',art:'Varrek roaring with his fists clenched at his sides as the old wounds on his chest split open and pour out golden light.'},
+  {id:'limit',f:'varrek',name:'Break the Limit',type:'skill',cost:2,rarity:'epic',p:{limit:2,selfDmg:2},text:'Lose 2 HP. Ascend now for 2 turns, or 2 more turns if already Ascended.',art:'Varrek\'s hair lifting and turning white-gold as a column of light tears up through the arena floor around him, the crowd shielding their eyes.'},
+  {id:'radiance',f:'varrek',name:'Final Radiance',type:'finisher',cost:3,rarity:'epic',p:{dmg:5,pierce:true,ascBonus:2},exP:{dmg:7,pierce:true,ascBonus:2},text:'5 piercing damage, +2 while Ascended. '+FIN_RULE,ex:'7 piercing damage, +2 while Ascended. Costs 1 extra Meter.',art:'Varrek pressing a white-gold sphere of light into an opponent\'s chest at point-blank range, the whole pit lit up as bright as noon.'},
+  {id:'goldenhour',f:'varrek',name:'The Golden Hour',type:'rite',cost:0,rarity:'legendary',text:RITE_RULE,rite:'For one moment the pit is as bright as day. When the light fades Varrek is kneeling, grey-haired and breathing hard, and he is the only one still breathing.',art:'Varrek kneeling in a crater of fused glass in the centre of the arena, his hair fading from white-gold back to black, smoke rising from everything around him.'}
+];
+V16_CARDS.forEach(c=>{c.rarity=c.rarity||'common';c.p=c.p||{};c.exp16=true;CARDS.push(c);c.no=String(CARDS.length).padStart(3,'0');CARD[c.id]=c});
+const V16_TOTAL=String(CARDS.length).padStart(3,'0');
+const _cardHTMLV16=cardHTML;
+cardHTML=function(c,o={}){return _cardHTMLV16(c,o).replace(`/${PREV_TOTAL}`,`/${V16_TOTAL}`)};
+Object.assign(ECHO,{kessan:{name:'Fading Wave',type:'special',p:{dmg:1,draw:1},text:'1 damage. Draw 1.'},varrek:{name:'Last Ember',type:'special',p:{dmg:2},text:'2 damage.'}});
+Object.assign(ECHO_ART,{kessan:'A frayed indigo headband caught on the arena railing, rippling in a breeze no one else can feel.',varrek:'A single ember of white-gold light drifting up out of a crater in the arena sand and going out.'});
+ECHO_ORDER.push('kessan','varrek');
+Object.assign(GLOSS,{
+  way:['The Way','Kessan\'s passive. Each strike that climbs higher than the last one in his chain deals +2 damage. Climbing Light, Medium and Heavy (or a Finisher) in one chain also gains 1 Meter.'],
+  wrath:['Wrath','Varrek\'s passive. +1 damage per hit for every 10 HP he\'s missing. It isn\'t limited by the +3 bonus cap.'],
+  ascend:['Ascension','Varrek\'s transformation. The first time he falls to half HP or less he heals 3, and his strikes deal +2 for 3 turns. Afterwards he\'s Spent: 1 less Energy next turn.'],
+  ascBonus:['Ascended bonus','Extra damage while Varrek is Ascended.'],
+  limit:['Break the Limit','Varrek Ascends right away, or stays Ascended longer.'],
+  lowMeter:['Second wind','Gain Meter if the fighter is at half HP or less.']
+});
+
+/* --- Ascension --- */
+function ascend(s,m,turns,why){
+  const first=!(m.asc>0);m.asc=(m.asc||0)+turns;
+  if(first){banner('Ascension');float(s,'Ascended','heal')}
+  note(`<b>${m.f.name} ${first?'Ascends':'stays Ascended'}!</b> ${why} His strikes deal +${ASC_DMG} for ${m.asc} turn${m.asc>1?'s':''}.`);
+}
+function checkAsc(s){
+  if(!G||G.end)return;const m=act(s);
+  if(m.f.id!=='varrek'||m.ko||m.hp<=0||m.ascUsed||m.hp>m.max/2)return;
+  m.ascUsed=true;const h=Math.min(ASC_HEAL,m.max-m.hp);m.hp+=h;
+  ascend(s,m,ASC_TURNS,`His hair burns white-gold. +${h} HP.`);
+}
+const _damageSideV16=damageSide;
+damageSide=function(s,amt,pierce){const m=act(s);const r=_damageSideV16(s,amt,pierce);if(act(s)===m)checkAsc(s);return r};
+const _endTurnV16=endTurn;
+endTurn=function(){
+  if(G&&!G.over){const s=G.s[G.act],m=act(s);
+    if(m.f.id==='varrek'&&m.asc>0&&!m.ko){m.asc--;if(m.asc<=0){m.asc=0;s.drain+=1;ev(`${m.f.name}'s light fades. He's Spent: 1 less Energy next turn.`)}}}
+  return _endTurnV16.apply(this,arguments);
+};
+
+/* --- hits: Wrath and Ascension sit outside the bonus cap --- */
+const _hitV16=hit;
+hit=function(s,o,base,pierce,c,label){
+  const a=act(s);let x=0;const why=[];
+  if(a.f.id==='varrek'){const w=Math.floor((a.max-a.hp)/WRATH_STEP);if(w>0){x+=w;why.push(`+${w} Wrath`)}if(a.asc>0){x+=ASC_DMG;why.push(`+${ASC_DMG} Ascended`)}}
+  return _hitV16(s,o,base+x,pierce,c,x?`${label} (${why.join(', ')})`:label);
+};
+
+/* --- card effects and The Way --- */
+const _resolveV16=resolve;
+resolve=function(s,o,p,type,c){
+  const a=act(s);let q=p;const mod=()=>{if(q===p)q={...p}};
+  const tier=TYPES[type]?TYPES[type].tier:null,strike=!!(p.dmg&&tier&&!(c&&c.echo));
+  let climb=false,full=false;
+  if(a.f.id==='kessan'&&strike&&s.combo>0&&s.lastTier>0&&tier>s.lastTier){
+    climb=true;full=tier===3&&(s.way&3)===3;mod();q.dmg+=WAY_DMG;
+    note(`The Way: the chain climbs to ${type==='finisher'?'a Finisher':TYPES[type].label}. +${WAY_DMG} damage.`)}
+  if(p.ascBonus&&a.f.id==='varrek'&&a.asc>0){mod();q.dmg=(q.dmg||0)+p.ascBonus;note(`Ascended: +${p.ascBonus} damage.`)}
+  const r=_resolveV16(s,o,q,type,c);
+  if(G.end)return r;
+  const a2=act(s);
+  if(strike){if(!s.combo||s.combo===1)s.way=0;s.way|=(1<<(tier-1))}
+  if(!s.combo)s.way=0;
+  if(full&&a2===a&&s.meter<MMAX){s.meter++;note('The Way is complete: Light, Medium, Heavy. +1 Meter.')}
+  if(p.lowMeter&&a2.hp<=a2.max/2&&s.meter<MMAX){s.meter=Math.min(MMAX,s.meter+p.lowMeter);note(`Back to the wall: +${p.lowMeter} Meter.`)}
+  if(p.limit&&a2.f.id==='varrek'&&!a2.ko)ascend(s,a2,p.limit,'He breaks the limit.');
+  checkAsc(s);
+  return r;
+};
+const _startTurnV16=startTurn;
+startTurn=function(i){if(G&&G.s&&G.s[i])G.s[i].way=0;return _startTurnV16(i)};
+
+/* --- bars: Wrath, Ascension and The Way --- */
+const _renderBarV16=renderBar;
+renderBar=function(i){
+  const r=_renderBarV16(i);
+  try{
+    const s=G.s[i],t=act(s),bar=document.getElementById('bar-'+i),chips=bar&&bar.querySelector('.chips');if(!bar)return r;
+    bar.classList.toggle('asc16',t.f.id==='varrek'&&t.asc>0);
+    if(!chips)return r;const add=[];
+    if(t.f.id==='varrek'){const w=Math.floor((t.max-t.hp)/WRATH_STEP);
+      add.push(`<span class="chip wrath" title="${esc(GLOSS.wrath[1])}">Wrath +${w} per hit</span>`);
+      if(t.asc>0)add.push(`<span class="chip asc" title="${esc(GLOSS.ascend[1])}">Ascended +${ASC_DMG} · ${t.asc} turn${t.asc>1?'s':''}</span>`);
+      else if(!t.ascUsed)add.push(`<span class="chip wrath" title="${esc(GLOSS.ascend[1])}">Ascends at ${Math.floor(t.max/2)} HP</span>`);}
+    if(t.f.id==='kessan'&&G.act===i&&s.way)add.push(`<span class="chip way" title="${esc(GLOSS.way[1])}">The Way: ${[s.way&1?'Light ✓':'',s.way&2?'Medium ✓':'',s.way&4?'Heavy ✓':''].filter(Boolean).join(' ')}${s.way&4?'':' · climb for +1'}</span>`);
+    if(add.length){const p=chips.querySelector('.chip.p');add.forEach(h=>p?p.insertAdjacentHTML('beforebegin',h):chips.insertAdjacentHTML('beforeend',h))}
+  }catch(e){}
+  return r;
+};
+(function(){const st=document.createElement('style');st.textContent=`.chip.wrath{border-color:#e8c24a;color:#f3dc92}#bar-0 .chip.asc,#bar-1 .chip.asc{border-color:#fff0b8;color:#1e1606;background:linear-gradient(180deg,#fbe9a6,#d9ac3c);font-weight:800}.chip.way{border-color:#7f8fd6;color:#cdd4f6}.kw.wrath{color:#f3dc92}.kw.way{color:#cdd4f6}
+#bar-0.asc16,#bar-1.asc16{box-shadow:0 0 0 2px #f4d774,0 0 26px 4px rgba(244,215,116,.55);animation:asc16 1.6s ease-in-out infinite}
+@keyframes asc16{50%{box-shadow:0 0 0 2px #fff3c4,0 0 38px 10px rgba(244,215,116,.75)}}
+@media (prefers-reduced-motion:reduce){#bar-0.asc16,#bar-1.asc16{animation:none}}`;const ls=[...document.querySelectorAll('style')].pop();if(ls)ls.after(st);else document.head.appendChild(st)})();
+const _hlTextV16=hlText;
+hlText=function(h){return _hlTextV16(h).replace(/\b(Ascended|Ascends|Ascend|Ascension)\b/g,m=>`<b class="kw wrath">${m}</b>`).replace(/\bWrath\b/g,m=>`<b class="kw wrath">${m}</b>`).replace(/\bThe Way\b/g,m=>`<b class="kw way">${m}</b>`)};
+
+/* --- AI: climb The Way, Ascend before swinging --- */
+const _aiChooseV16=aiChoose;
+aiChoose=function(s,o){
+  if(G&&G.tut)return _aiChooseV16(s,o);
+  const a=act(s),ok=c=>!info(s,o,c).why,F=id=>s.hand.find(c=>c.id===id&&ok(c));
+  const strikes=s.hand.filter(c=>ok(c)&&c.p&&c.p.dmg&&c.type!=='finisher'&&c.type!=='rite');
+  if(a.f.id==='varrek'){
+    const bl=F('limit');if(bl&&!(a.asc>0)&&a.hp>8&&s.energy>=bl.cost+2&&strikes.length>=2)return{uid:bl.uid};
+    const mf=F('meteor');if(mf&&a.asc>0)return{uid:mf.uid,ex:s.meter>=2&&!!mf.exP};
+    const pu=F('powerup');if(pu&&a.hp>12&&s.energy>=2)return{uid:pu.uid};
+  }
+  if(a.f.id==='kessan'){
+    const fb=F('focusbreath');if(fb&&s.combo===0&&s.energy>=3)return{uid:fb.uid};
+    const rd=F('wayroad');if(rd&&strikes.length>=2&&s.energy>=rd.cost+3)return{uid:rd.uid};
+  }
+  return _aiChooseV16(s,o);
+};
+
+/* --- a fifth starter deck --- */
+STARTERS.push({id:'storm',name:'Rising Storm',team:['kessan','varrek','brannoch'],
+  theme:'Two fighters who get stronger as the fight goes on, and a wall to buy them time. Kessan rewards clean chains, Varrek rewards taking a beating.',
+  how:'Lead with Kessan and climb The Way: Straight Palm or Jab, then Axe Heel, then Rising Palm, with Breath Wave fitting anywhere. When Varrek comes in, let him get hurt: at half HP he Ascends (or use Break the Limit), and Meteor Fall and Final Radiance hit hardest while he glows. Brannoch holds the line with Guard, and Gatebreaker smashes through the enemy\'s.',
+  cards:{palmstrike:2,axeheel:2,breathwave:2,risingpalm:2,heavenwave:1,twinstrike:2,driveknee:2,meteor:2,gritteeth:1,limit:1,radiance:1,goldenhour:1,braceup:2,embrace:1,gutcheck:2,jab:3,cross:2,block:1}});
+
+/* --- title screen and rules --- */
+const _rulesHTMLV16=rulesHTML;
+rulesHTML=function(){return _rulesHTMLV16().replace('Each fighter\'s passive is written','<b>The Way</b> (Kessan): each strike that climbs higher than the last one in his chain deals +2 damage, and climbing Light, Medium and Heavy in one chain earns 1 Meter. <b>Wrath</b> (Varrek): +1 damage per hit for every 10 HP he\'s missing, beyond the bonus cap. <b>Ascension</b> (Varrek): the first time he falls to half HP he heals 3 and deals +2 per hit for 3 turns, then he\'s Spent for a turn. Each fighter\'s passive is written')};
+(function(){const r=document.querySelector('#rules .rules');if(r)r.innerHTML=rulesHTML()})();
+})();
+
 SAVE=loadLocal()||defaultSave();
 if(TEST_FULL_COLLECTION){let added=false;CARDS.forEach(c=>{if(c.rarity!=='basic'&&(SAVE.owned[c.id]||0)<LIMIT(c)){SAVE.owned[c.id]=LIMIT(c);added=true}});if(!SAVE.unlocked.includes('vorhul')){SAVE.unlocked.push('vorhul');added=true}if(added)persist()}
 ensureDeck();buildPrompts();
